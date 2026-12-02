@@ -202,11 +202,11 @@ class ScreenCaptureService : Service() {
 
     private suspend fun findTextCenter(bitmap: Bitmap, keyword: String): Pair<Float, Float>? {
         val image = InputImage.fromBitmap(bitmap, 0)
-        val result: Text = suspendCancellableCoroutine { cont ->
+        val result: Text? = suspendCancellableCoroutine<Text?> { cont ->
             recognizer.process(image)
                 .addOnSuccessListener { text -> if (cont.isActive) cont.resume(text) }
-                .addOnFailureListener { if (cont.isActive) cont.resume(Text("", emptyList())) }
-        }
+                .addOnFailureListener { if (cont.isActive) cont.resume(null) }
+        } ?: return null
         for (block in result.textBlocks) {
             for (line in block.lines) {
                 val box = line.boundingBox ?: continue
@@ -217,6 +217,7 @@ class ScreenCaptureService : Service() {
         }
         return null
     }
+
 
     private fun createNotificationChannel() {
         val channel = NotificationChannel(
