@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Monni Wake Bot</string>
+    <string name="acc_desc">Автоматическая замена уснувших Монни</string>
+</resources>
