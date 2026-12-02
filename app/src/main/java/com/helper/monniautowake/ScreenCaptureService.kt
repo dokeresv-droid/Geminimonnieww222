@@ -207,7 +207,7 @@ class ScreenCaptureService : Service() {
                 .addOnSuccessListener { text -> if (cont.isActive) cont.resume(text) }
                 .addOnFailureListener { if (cont.isActive) cont.resume(null) }
         } ?: return null
-        for (block in result.textBlocks) {
+        for (block in result?.textBlocks.orEmpty()) {
             for (line in block.lines) {
                 val box = line.boundingBox ?: continue
                 if (box.centerY() > 950 && line.text.contains(keyword, ignoreCase = true)) {
